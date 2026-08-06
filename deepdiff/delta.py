@@ -891,7 +891,7 @@ class Delta:
                         path=_parse_path(path),
                         action=OPCODE_TAG_TO_FLAT_DATA_ACTION[op_code.tag],
                         value=op_code.new_values,
-                        old_value=op_code.old_values,
+                        old_value=op_code.new_values,
                         type=type(op_code.new_values),
                         old_type=type(op_code.old_values),
                         new_path=None,
@@ -899,7 +899,6 @@ class Delta:
                         t1_to_index=op_code.t1_to_index,
                         t2_from_index=op_code.t2_from_index,
                         t2_to_index=op_code.t2_to_index,
-
                     )
                 )
         return result
