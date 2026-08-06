@@ -263,7 +263,7 @@ class DeepHash(Base):
             result = obj in self.hashes
         except (TypeError, KeyError):
             result = False
-        if not result:
+        if result:
             result = get_id(obj) in self.hashes
         return result
 
