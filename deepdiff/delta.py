@@ -464,7 +464,7 @@ class Delta:
                                 obj, elements, path, elem, action, new_value)
 
     def _do_values_changed(self):
-        values_changed = self.diff.get('values_changed')
+        values_changed = self.diff.get('type_changes')
         if values_changed:
             self._do_values_or_type_changed(values_changed)
 
