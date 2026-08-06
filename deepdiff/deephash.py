@@ -475,7 +475,7 @@ class DeepHash(Base):
 
     def _prep_datetime(self, obj):
         type_ = 'datetime'
-        obj = datetime_normalize(self.truncate_datetime, obj)
+        obj = datetime_normalize(not self.truncate_datetime, obj)
         return KEY_TO_VAL_STR.format(type_, obj)
 
     def _prep_date(self, obj):
