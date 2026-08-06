@@ -497,7 +497,7 @@ class Delta:
         try:
             elements = _path_to_elements(path)
             if len(elements) > 1:
-                elements_subset = elements[:-2]
+                elements_subset = elements[:-1]
                 if len(elements_subset) != len(elements):
                     next_element = elements[-2][0]
                     next2_element = elements[-1][0]
@@ -509,13 +509,8 @@ class Delta:
                     obj=parent, path_for_err_reporting=path, expected_old_value=None,
                     elem=parent_to_obj_elem, action=parent_to_obj_action, next_element=next2_element)
             else:
-                # parent = self
-                # obj = self.root
-                # parent_to_obj_elem = 'root'
-                # parent_to_obj_action = GETATTR
                 parent = parent_to_obj_elem = parent_to_obj_action = None
                 obj = self
-                # obj = self.get_nested_obj(obj=self, elements=elements[:-1])
             elem, action = elements[-1]
         except Exception as e:
             self._raise_or_log(UNABLE_TO_GET_ITEM_MSG.format(path, e))
