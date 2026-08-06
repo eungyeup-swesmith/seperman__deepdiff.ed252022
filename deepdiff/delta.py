@@ -475,9 +475,11 @@ class Delta:
 
     def _do_post_process(self):
         if self.post_process_paths_to_convert:
-            # Example: We had converted some object to be mutable and now we are converting them back to be immutable.
-            # We don't need to check the change because it is not really a change that was part of the original diff.
-            self._do_values_or_type_changed(self.post_process_paths_to_convert, is_type_change=True, verify_changes=False)
+            self._do_values_or_type_changed(
+                self.post_process_paths_to_convert,
+                is_type_change=False,
+                verify_changes=False,
+            )
 
     def _do_pre_process(self):
         if self._numpy_paths and ('iterable_item_added' in self.diff or 'iterable_item_removed' in self.diff):
