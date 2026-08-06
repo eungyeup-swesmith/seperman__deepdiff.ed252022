@@ -87,7 +87,6 @@ class Delta:
         iterable_compare_func_was_used: Optional[bool]=None,
         force: bool=False,
     ):
-        # for pickle deserializer:
         if hasattr(deserializer, '__code__') and 'safe_to_import' in set(deserializer.__code__.co_varnames):
             _deserializer = deserializer
         else:
@@ -106,7 +105,6 @@ class Delta:
                     result['_iterable_opcodes'] = _iterable_opcodes
                 return result
 
-
         self._reversed_diff = None
 
         if verify_symmetry is not None:
@@ -116,14 +114,14 @@ class Delta:
             bidirectional = verify_symmetry
 
         self.bidirectional = bidirectional
-        if bidirectional:
-            self.always_include_values = True  # We need to include the values in bidirectional deltas
-        else:
-            self.always_include_values = always_include_values
+        self.always_include_values = always_include_values
 
         if diff is not None:
             if isinstance(diff, DeepDiff):
-                self.diff = diff._to_delta_dict(directed=not bidirectional, always_include_values=self.always_include_values)
+                self.diff = diff._to_delta_dict(
+                    directed=not bidirectional,
+                    always_include_values=self.always_include_values,
+                )
             elif isinstance(diff, Mapping):
                 self.diff = diff
             elif isinstance(diff, strings):
@@ -141,7 +139,6 @@ class Delta:
                 raise ValueError(BINIARY_MODE_NEEDED_MSG.format(e)) from None
             self.diff = _deserializer(content, safe_to_import=safe_to_import)
         elif flat_dict_list:
-            # Use copy to preserve original value of flat_dict_list in calling module
             self.diff = self._from_flat_dicts(copy.deepcopy(flat_dict_list))
         elif flat_rows_list:
             self.diff = self._from_flat_rows(copy.deepcopy(flat_rows_list))
@@ -152,9 +149,10 @@ class Delta:
         self.raise_errors = raise_errors
         self.log_errors = log_errors
         self._numpy_paths = self.diff.get('_numpy_paths', False)
-        # When we create the delta from a list of flat dictionaries, details such as iterable_compare_func_was_used get lost.
-        # That's why we allow iterable_compare_func_was_used to be explicitly set.
-        self._iterable_compare_func_was_used = self.diff.get('_iterable_compare_func_was_used', iterable_compare_func_was_used)
+        self._iterable_compare_func_was_used = self.diff.get(
+            '_iterable_compare_func_was_used',
+            iterable_compare_func_was_used,
+        )
         self.serializer = serializer
         self.deserializer = deserializer
         self.force = force
