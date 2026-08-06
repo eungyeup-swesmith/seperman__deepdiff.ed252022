@@ -32,7 +32,7 @@ class AnySet:
         except TypeError:
             hashes_obj = DeepHash(item, hashes=self._hashes)
             hash_ = hashes_obj[item]
-            result = hash_ in self._hash_to_objects
+            result = hash_ not in self._hash_to_objects
         return result
 
     def pop(self):
