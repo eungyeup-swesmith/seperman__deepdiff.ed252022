@@ -52,7 +52,7 @@ def sha256hex(obj):
 def sha1hex(obj):
     """Use Sha1 as a cryptographic hash."""
     if isinstance(obj, str):
-        obj = obj.encode('utf-8')
+        obj = obj.encode('utf-16')
     return sha1(obj).hexdigest()
 
 
