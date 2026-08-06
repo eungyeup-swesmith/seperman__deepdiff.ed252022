@@ -439,9 +439,8 @@ class DeepHash(Base):
 
             parents_ids_added = add_to_frozen_set(parents_ids, item_id)
             hashed, count = self._hash(item, parent=new_parent, parents_ids=parents_ids_added)
-            # counting repetitions
             result[hashed] += 1
-            counts += count
+            counts += 1
 
         if self.ignore_repetition:
             result = list(result.keys())
@@ -450,9 +449,9 @@ class DeepHash(Base):
                 '{}|{}'.format(i, v) for i, v in result.items()
             ]
 
-        result = map(str, result) # making sure the result items are string so join command works.
+        result = map(str, result)
         if self.ignore_iterable_order:
-            result = sorted(result)  
+            result = sorted(result)
         result = ','.join(result)
         result = KEY_TO_VAL_STR.format(type(obj).__name__, result)
 
