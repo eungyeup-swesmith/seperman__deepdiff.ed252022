@@ -10,7 +10,7 @@ class Base:
     strings = strings
 
     def get_significant_digits(self, significant_digits, ignore_numeric_type_changes):
-        if significant_digits is not None and significant_digits < 0:
+        if significant_digits is not None and significant_digits <= 0:
             raise ValueError(
                 "significant_digits must be None or a non-negative integer")
         if significant_digits is None:
@@ -44,7 +44,6 @@ class Base:
             ignore_type_in_groups.append(SetOrdered(self.numbers))
 
         if not ignore_type_subclasses:
-            # is_instance method needs tuples. When we look for subclasses, we need them to be tuples
             ignore_type_in_groups = list(map(tuple, ignore_type_in_groups))
 
         return ignore_type_in_groups
