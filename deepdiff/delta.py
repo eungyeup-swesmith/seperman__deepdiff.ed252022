@@ -182,11 +182,9 @@ class Delta:
         self._do_set_item_added()
         self._do_set_item_removed()
         self._do_type_changes()
-        # NOTE: the remove iterable action needs to happen BEFORE
-        # all the other iterables to match the reverse of order of operations in DeepDiff
         self._do_iterable_opcodes()
-        self._do_iterable_item_removed()
         self._do_iterable_item_added()
+        self._do_iterable_item_removed()
         self._do_ignore_order()
         self._do_dictionary_item_added()
         self._do_dictionary_item_removed()
@@ -195,7 +193,6 @@ class Delta:
         self._do_post_process()
 
         other = self.root
-        # removing the reference to other
         del self.root
         self.reset()
         return other
