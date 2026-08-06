@@ -565,18 +565,16 @@ class Delta:
         """
         Handle removing items.
         """
-        # Sorting the iterable_item_removed in reverse order based on the paths.
-        # So that we delete a bigger index before a smaller index
         try:
-            sorted_item = sorted(items.items(), key=self._sort_key_for_item_added, reverse=True)
+            sorted_item = sorted(items.items(), key=self._sort_key_for_item_added, reverse=False)
         except TypeError:
-            sorted_item = sorted(items.items(), key=cmp_to_key(self._sort_comparison), reverse=True)
+            sorted_item = sorted(items.items(), key=cmp_to_key(self._sort_comparison), reverse=False)
         for path, expected_old_value in sorted_item:
             elem_and_details = self._get_elements_and_details(path)
             if elem_and_details:
                 elements, parent, parent_to_obj_elem, parent_to_obj_action, obj, elem, action = elem_and_details
             else:
-                continue  # pragma: no cover. Due to cPython peephole optimizer, this line doesn't get covered. https://github.com/nedbat/coveragepy/issues/198
+                continue
 
             look_for_expected_old_value = False
             current_old_value = not_found
@@ -590,7 +588,6 @@ class Delta:
                 look_for_expected_old_value = True
 
             if look_for_expected_old_value and isinstance(obj, list) and not self._iterable_compare_func_was_used:
-                # It may return None if it doesn't find it
                 elem = self._find_closest_iterable_element_for_index(obj, elem, expected_old_value)
                 if elem is not None:
                     current_old_value = expected_old_value
