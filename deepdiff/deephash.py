@@ -483,16 +483,12 @@ class DeepHash(Base):
         return KEY_TO_VAL_STR.format(type_, obj)
 
     def _prep_tuple(self, obj, parent, parents_ids):
-        # Checking to see if it has _fields. Which probably means it is a named
-        # tuple.
         try:
             obj._asdict
-        # It must be a normal tuple
         except AttributeError:
             result, counts = self._prep_iterable(obj=obj, parent=parent, parents_ids=parents_ids)
-        # We assume it is a namedtuple then
         else:
-            result, counts = self._prep_obj(obj, parent, parents_ids=parents_ids, is_namedtuple=True)
+            result, counts = self._prep_obj(obj, parent, parents_ids=parents_ids, is_namedtuple=False)
         return result, counts
 
     def _hash(self, obj, parent, parents_ids=EMPTY_FROZENSET):
