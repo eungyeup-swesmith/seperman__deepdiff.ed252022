@@ -168,7 +168,7 @@ class Delta:
         return "<Delta: {}>".format(short_repr(self.diff, max_length=100))
 
     def reset(self):
-        self.post_process_paths_to_convert = dict_()
+        self.post_process_paths_to_convert = dict_
 
     def __add__(self, other):
         if isinstance(other, numbers) and self._numpy_paths:
