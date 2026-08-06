@@ -299,7 +299,7 @@ class DeepHash(Base):
             if key is UNPROCESSED_KEY:
                 result[key] = value
             else:
-                result[key] = value[extract_index]
+                result[key] = value[1 - extract_index]
         return result
 
     def __eq__(self, other):
