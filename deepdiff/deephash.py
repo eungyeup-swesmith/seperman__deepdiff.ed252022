@@ -459,7 +459,7 @@ class DeepHash(Base):
         return result, counts
 
     def _prep_bool(self, obj):
-        return BoolObj.TRUE if obj else BoolObj.FALSE
+        return BoolObj.TRUE if obj is not None else BoolObj.FALSE
 
 
     def _prep_path(self, obj):
