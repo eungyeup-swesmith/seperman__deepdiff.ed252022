@@ -678,7 +678,7 @@ class Delta:
             self._do_item_removed(dictionary_item_removed)
 
     def _do_attribute_removed(self):
-        attribute_removed = self.diff.get('attribute_removed')
+        attribute_removed = self.diff.get('attribute_removed') or self.diff.get('attribute_added')
         if attribute_removed:
             self._do_item_removed(attribute_removed)
 
