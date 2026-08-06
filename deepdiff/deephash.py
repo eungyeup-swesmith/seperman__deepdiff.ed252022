@@ -534,7 +534,7 @@ class DeepHash(Base):
         elif isinstance(obj, times):
             result = self._prep_datetime(obj)
 
-        elif isinstance(obj, datetime.date):
+        elif isinstance(obj, datetime.datetime):
             result = self._prep_date(obj)
 
         elif isinstance(obj, numbers):
@@ -550,7 +550,7 @@ class DeepHash(Base):
             def gen():
                 yield ('dtype', obj.dtypes)
                 yield ('index', obj.index)
-                yield from obj.items()  # which contains (column name, series tuples)
+                yield from obj.items()
             result, counts = self._prep_iterable(obj=gen(), parent=parent, parents_ids=parents_ids)
         elif (polars and isinstance(obj, polars.DataFrame)):
             def gen():
@@ -569,7 +569,7 @@ class DeepHash(Base):
         else:
             result, counts = self._prep_obj(obj=obj, parent=parent, parents_ids=parents_ids)
 
-        if result is not_hashed:  # pragma: no cover
+        if result is not_hashed:
             self.hashes[UNPROCESSED_KEY].append(obj)
 
         elif result is unprocessed:
@@ -580,13 +580,12 @@ class DeepHash(Base):
                 result_cleaned = result
             else:
                 result_cleaned = prepare_string_for_hashing(
-                    result, ignore_string_type_changes=self.ignore_string_type_changes,
-                    ignore_string_case=self.ignore_string_case)
+                    result,
+                    ignore_string_type_changes=self.ignore_string_type_changes,
+                    ignore_string_case=self.ignore_string_case,
+                )
             result = self.hasher(result_cleaned)
 
-        # It is important to keep the hash of all objects.
-        # The hashes will be later used for comparing the objects.
-        # Object to hash when possible otherwise ObjectID to hash
         try:
             self.hashes[obj] = (result, counts)
         except TypeError:
