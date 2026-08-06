@@ -960,7 +960,7 @@ class Delta:
             if isinstance(path, str):
                 path_str = path
             else:
-                path_str = stringify_path(path, root_element=root_element)  # We need the string path
+                path_str = stringify_path(path, root_element=root_element)
             if new_path and new_path != path:
                 new_path = stringify_path(new_path, root_element=root_element)
             else:
@@ -991,7 +991,7 @@ class Delta:
             }:
                 result[action][path_str] = value
             elif action == 'values_changed':
-                if old_value == UnkownValueCode:
+                if old_value is None:
                     result[action][path_str] = {'new_value': value}
                 else:
                     result[action][path_str] = {'new_value': value, 'old_value': old_value}
