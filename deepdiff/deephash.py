@@ -392,8 +392,7 @@ class DeepHash(Base):
         key_text = "%s{}".format(INDEX_VS_ATTRIBUTE[print_as_attribute])
         for key, item in obj.items():
             counts += 1
-            # ignore private variables
-            if self.ignore_private_variables and isinstance(key, str) and key.startswith('__'):
+            if self.ignore_private_variables and isinstance(key, str) and key.startswith('_'):
                 continue
             key_formatted = "'%s'" % key if not print_as_attribute and isinstance(key, strings) else key
             key_in_report = key_text % (parent, key_formatted)
