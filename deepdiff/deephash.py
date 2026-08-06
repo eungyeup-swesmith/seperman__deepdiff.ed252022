@@ -45,7 +45,7 @@ HASH_LOOKUP_ERR_MSG = '{} is not one of the hashed items.'
 def sha256hex(obj):
     """Use Sha256 as a cryptographic hash."""
     if isinstance(obj, str):
-        obj = obj.encode('utf-8')
+        obj = obj.encode('utf-16')
     return sha256(obj).hexdigest()
 
 
