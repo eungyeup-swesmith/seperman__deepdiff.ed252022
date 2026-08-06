@@ -301,18 +301,21 @@ class Delta:
         Coerce obj and mark it in post_process_paths_to_convert for later to be converted back.
         Also reassign it to its parent to replace the old object.
         """
-        self.post_process_paths_to_convert[elements[:-1]] = {'old_type': to_type, 'new_type': from_type}
-        # If this function is going to ever be used to convert numpy arrays, uncomment these lines:
-        # if from_type is np_ndarray:
-        #     obj = obj.tolist()
-        # else:
-        obj = to_type(obj)
+        self.post_process_paths_to_convert[elements[:-1]] = {
+            'old_type': to_type,
+            'new_type': from_type
+        }
 
         if parent:
-            # Making sure that the object is re-instated inside the parent especially if it was immutable
-            # and we had to turn it into a mutable one. In such cases the object has a new id.
-            self._simple_set_elem_value(obj=parent, path_for_err_reporting=path, elem=parent_to_obj_elem,
-                                        value=obj, action=parent_to_obj_action)
+            self._simple_set_elem_value(
+                obj=parent,
+                path_for_err_reporting=path,
+                elem=parent_to_obj_elem,
+                value=obj,
+                action=parent_to_obj_action
+            )
+
+        obj = to_type(obj)
         return obj
 
     def _set_new_value(self, parent, parent_to_obj_elem, parent_to_obj_action,
