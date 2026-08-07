@@ -125,28 +125,6 @@ class TextResult(ResultDict):
     def __set_or_dict(self):
         return {} if self.verbose_level >= 2 else SetOrdered()
 
-    def _from_tree_results(self, tree):
-        """
-        Populate this object by parsing an existing reference-style result dictionary.
-        :param tree: A TreeResult
-        :return:
-        """
-        self._from_tree_type_changes(tree)
-        self._from_tree_default(tree, 'dictionary_item_added')
-        self._from_tree_default(tree, 'dictionary_item_removed')
-        self._from_tree_value_changed(tree)
-        self._from_tree_unprocessed(tree)
-        self._from_tree_default(tree, 'iterable_item_added')
-        self._from_tree_default(tree, 'iterable_item_removed')
-        self._from_tree_iterable_item_moved(tree)
-        self._from_tree_default(tree, 'attribute_added')
-        self._from_tree_default(tree, 'attribute_removed')
-        self._from_tree_set_item_removed(tree)
-        self._from_tree_set_item_added(tree)
-        self._from_tree_repetition_change(tree)
-        self._from_tree_deep_distance(tree)
-        self._from_tree_custom_results(tree)
-
     def _from_tree_default(self, tree, report_type, ignore_if_in_iterable_opcodes=False):
         if report_type in tree:
                 
@@ -180,30 +158,6 @@ class TextResult(ResultDict):
                     raise TypeError("Cannot handle {} report container type.".
                                     format(report))
 
-    def _from_tree_type_changes(self, tree):
-        if 'type_changes' in tree:
-            for change in tree['type_changes']:
-                path = change.path(force=FORCE_DEFAULT)
-                if type(change.t1) is type:
-                    include_values = False
-                    old_type = change.t1
-                    new_type = change.t2
-                else:
-                    include_values = True
-                    old_type = get_type(change.t1)
-                    new_type = get_type(change.t2)
-                remap_dict = RemapDict({
-                    'old_type': old_type,
-                    'new_type': new_type,
-                })
-                if self.verbose_level > 1:
-                    new_path = change.path(use_t2=True, force=FORCE_DEFAULT)
-                    if path != new_path:
-                        remap_dict['new_path'] = new_path
-                self['type_changes'][path] = remap_dict
-                if self.verbose_level and include_values:
-                    remap_dict.update(old_value=change.t1, new_value=change.t2)
-
     def _from_tree_value_changed(self, tree):
         if 'values_changed' in tree and self.verbose_level > 0:
             for change in tree['values_changed']:
@@ -230,61 +184,15 @@ class TextResult(ResultDict):
                 self['unprocessed'].append("{}: {} and {}".format(change.path(
                     force=FORCE_DEFAULT), change.t1, change.t2))
 
-    def _from_tree_set_item_added_or_removed(self, tree, key):
-        if key in tree:
-            set_item_info = self[key]
-            is_dict = isinstance(set_item_info, Mapping)
-            for change in tree[key]:
-                path = change.up.path(
-                )  # we want't the set's path, the added item is not directly accessible
-                item = change.t2 if key == 'set_item_added' else change.t1
-                if self.ADD_QUOTES_TO_STRINGS and isinstance(item, strings):
-                    item = "'%s'" % item
-                if is_dict:
-                    if path not in set_item_info:
-                        set_item_info[path] = set()
-                    set_item_info[path].add(item)
-                else:
-                    set_item_info.add("{}[{}]".format(path, str(item)))
-                    # this syntax is rather peculiar, but it's DeepDiff 2.x compatible)
-
     def _from_tree_set_item_added(self, tree):
         self._from_tree_set_item_added_or_removed(tree, key='set_item_added')
 
     def _from_tree_set_item_removed(self, tree):
         self._from_tree_set_item_added_or_removed(tree, key='set_item_removed')
 
-    def _from_tree_repetition_change(self, tree):
-        if 'repetition_change' in tree:
-            for change in tree['repetition_change']:
-                path = change.path(force=FORCE_DEFAULT)
-                self['repetition_change'][path] = RemapDict(
-                    change.additional['repetition']
-                )
-                self['repetition_change'][path]['value'] = change.t1
-
     def _from_tree_deep_distance(self, tree):
         if 'deep_distance' in tree:
             self['deep_distance'] = tree['deep_distance']
-
-    def _from_tree_custom_results(self, tree):
-        for k, _level_list in tree.items():
-            if k not in REPORT_KEYS:
-                if not isinstance(_level_list, SetOrdered):
-                    continue
-
-                # if len(_level_list) == 0:
-                #     continue
-                #
-                # if not isinstance(_level_list[0], DiffLevel):
-                #     continue
-
-                # _level_list is a list of DiffLevel
-                _custom_dict = {}
-                for _level in _level_list:
-                    _custom_dict[_level.path(
-                        force=FORCE_DEFAULT)] = _level.additional.get(CUSTOM_FIELD, {})
-                self[k] = _custom_dict
 
 
 class DeltaResult(TextResult):
