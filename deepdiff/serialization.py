@@ -608,11 +608,6 @@ if PydanticBaseModel is not pydantic_base_model_type:
 
 
 def json_convertor_default(default_mapping=None):
-    if default_mapping:
-        _convertor_mapping = JSON_CONVERTOR.copy()
-        _convertor_mapping.update(default_mapping)
-    else:
-        _convertor_mapping = JSON_CONVERTOR
 
     def _convertor(obj):
         for original_type, convert_to in _convertor_mapping.items():
@@ -624,6 +619,11 @@ def json_convertor_default(default_mapping=None):
         raise TypeError('We do not know how to convert {} of type {} for json serialization. Please pass the default_mapping parameter with proper mapping of the object to a basic python type.'.format(obj, type(obj)))
 
     return _convertor
+    if default_mapping:
+        _convertor_mapping = JSON_CONVERTOR.copy()
+        _convertor_mapping.update(default_mapping)
+    else:
+        _convertor_mapping = JSON_CONVERTOR
 
 
 class JSONDecoder(json.JSONDecoder):
