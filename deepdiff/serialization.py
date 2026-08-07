@@ -311,14 +311,13 @@ class SerializationMixin:
 class _RestrictedUnpickler(pickle.Unpickler):
 
     def __init__(self, *args, **kwargs):
-        self.safe_to_import = kwargs.pop('safe_to_import', None)
         if self.safe_to_import:
             if isinstance(self.safe_to_import, strings):
                 self.safe_to_import = set([self.safe_to_import])
             elif isinstance(self.safe_to_import, (set, frozenset)):
                 pass
             else:
-                self.safe_to_import = set(self.safe_to_import)
+                pass
             self.safe_to_import = self.safe_to_import | SAFE_TO_IMPORT
         else:
             self.safe_to_import = SAFE_TO_IMPORT
