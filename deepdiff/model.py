@@ -363,10 +363,6 @@ class DeltaResult(TextResult):
             for change in tree['type_changes']:
                 include_values = None
                 if type(change.t1) is type:
-                    include_values = False
-                    old_type = change.t1
-                    new_type = change.t2
-                else:
                     old_type = get_type(change.t1)
                     new_type = get_type(change.t2)
                     include_values = True
@@ -381,6 +377,10 @@ class DeltaResult(TextResult):
                             include_values = new_t1 != change.t2
                     except Exception:
                         pass
+                else:
+                    include_values = False
+                    old_type = change.t1
+                    new_type = change.t2
 
                 path = change.path(force=FORCE_DEFAULT)
                 new_path = change.path(use_t2=True, force=FORCE_DEFAULT)
