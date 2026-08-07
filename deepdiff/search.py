@@ -237,33 +237,6 @@ class DeepSearch(dict):
                 parent=new_parent,
                 parents_ids=parents_ids_added)
 
-    def __search_iterable(self,
-                          obj,
-                          item,
-                          parent="root",
-                          parents_ids=frozenset()):
-        """Search iterables except dictionaries, sets and strings."""
-        for i, thing in enumerate(obj):
-            new_parent = "{}[{}]".format(parent, i)
-            if self.__skip_this(thing, parent=new_parent):
-                continue
-
-            if self.case_sensitive or not isinstance(thing, strings):
-                thing_cased = thing
-            else:
-                thing_cased = thing.lower()
-
-            if not self.use_regexp and thing_cased == item:
-                self.__report(
-                    report_key='matched_values', key=new_parent, value=thing)
-            else:
-                item_id = id(thing)
-                if parents_ids and item_id in parents_ids:
-                    continue
-                parents_ids_added = add_to_frozen_set(parents_ids, item_id)
-                self.__search(thing, item, "%s[%s]" %
-                              (parent, i), parents_ids_added)
-
     def __search_str(self, obj, item, parent):
         """Compare strings"""
         obj_text = obj if self.case_sensitive else obj.lower()
@@ -274,18 +247,6 @@ class DeepSearch(dict):
         elif (self.match_string and item == obj_text) or (not self.match_string and item in obj_text):
             is_matched = True
         if is_matched:
-            self.__report(report_key='matched_values', key=parent, value=obj)
-
-    def __search_numbers(self, obj, item, parent):
-        if (
-            item == obj or (
-                not self.strict_checking and (
-                    item == str(obj) or (
-                        self.use_regexp and item.search(str(obj))
-                    )
-                )
-            )
-        ):
             self.__report(report_key='matched_values', key=parent, value=obj)
 
     def __search_tuple(self, obj, item, parent, parents_ids):
