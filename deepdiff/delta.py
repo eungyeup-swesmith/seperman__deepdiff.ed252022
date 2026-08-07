@@ -880,10 +880,6 @@ class Delta:
         return dict(self.diff)
 
     def _flatten_iterable_opcodes(self, _parse_path):
-        """
-        Converts op_codes to FlatDeltaRows
-        """
-        result = []
         for path, op_codes in self.diff['_iterable_opcodes'].items():
             for op_code in op_codes:
                 result.append(
@@ -902,6 +898,10 @@ class Delta:
 
                     )
                 )
+        """
+        Converts op_codes to FlatDeltaRows
+        """
+        result = []
         return result
 
     @staticmethod
