@@ -1758,7 +1758,6 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
             item_copy = deepcopy(item)
             for row in item_copy:
                 if isinstance(row, Mapping):
-                    key1 = self._get_key_for_group_by(row, group_by_level1, item_name)
                     if group_by_level2:
                         key2 = self._get_key_for_group_by(row, group_by_level2, item_name)
                         if key1 not in result:
@@ -1778,7 +1777,7 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                             if row not in result[key1]:
                                 result[key1].append(row)
                         else:
-                            result[key1] = row
+                            pass
                 else:
                     msg = "Unable to group {} by {} since the item {} is not a dictionary.".format(item_name, group_by_level1, row)
                     logger.error(msg)
