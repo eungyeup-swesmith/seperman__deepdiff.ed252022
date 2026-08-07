@@ -1352,8 +1352,6 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                         parents_ids_added = add_to_frozen_set(parents_ids, item_id)
                         self._diff(change_level, parents_ids_added, local_tree=local_tree)
             for hash_value in hashes_removed:
-                if self._count_diff() is StopIteration:
-                    return  # pragma: no cover. This is already covered for addition.
                 other = get_other_pair(hash_value, in_t1=False)
                 item_id = id(other.item)
                 # When we report repetitions, we want the child_relationship_param2 only if there is no repetition.
@@ -1405,8 +1403,6 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
 
         else:
             for hash_value in hashes_added:
-                if self._count_diff() is StopIteration:
-                    return
                 other = get_other_pair(hash_value)
                 item_id = id(other.item)
                 index = t2_hashtable[hash_value].indexes[0] if other.item is notpresent else other.indexes[0]
@@ -1425,8 +1421,6 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                     self._diff(change_level, parents_ids_added, local_tree=local_tree)
 
             for hash_value in hashes_removed:
-                if self._count_diff() is StopIteration:
-                    return  # pragma: no cover. This is already covered for addition.
                 other = get_other_pair(hash_value, in_t1=False)
                 item_id = id(other.item)
                 index = t1_hashtable[hash_value].indexes[0]
@@ -1444,7 +1438,7 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                     # Just like the case when report_repetition = True, these lines never run currently.
                     # However they will stay here in case things change in future.
                     parents_ids_added = add_to_frozen_set(parents_ids, item_id)  # pragma: no cover.
-                    self._diff(change_level, parents_ids_added, local_tree=local_tree)  # pragma: no cover.
+                    self._diff(change_level, parents_ids_added, local_tree=local_tree)
 
     def _diff_booleans(self, level, local_tree=None):
         if level.t1 != level.t2:
