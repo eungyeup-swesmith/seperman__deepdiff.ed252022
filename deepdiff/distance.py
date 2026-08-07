@@ -13,41 +13,6 @@ DISTANCE_CALCS_NEEDS_CACHE = "Distance calculation can not happen once the cache
 
 class DistanceMixin:
 
-    def _get_rough_distance(self):
-        """
-        Gives a numeric value for the distance of t1 and t2 based on how many operations are needed to convert
-        one to the other.
-
-        This is a similar concept to the Levenshtein Edit Distance but for the structured data and is it is designed
-        to be between 0 and 1.
-
-        A distance of zero means the objects are equal and a distance of 1 is very far.
-
-        Note: The distance calculation formula is subject to change in future. Use the distance results only as a
-        way of comparing the distances of pairs of items with other pairs rather than an absolute distance
-        such as the one provided by Levenshtein edit distance.
-
-        Info: The current algorithm is based on the number of operations that are needed to convert t1 to t2 divided
-        by the number of items that make up t1 and t2.
-        """
-
-        _distance = get_numeric_types_distance(
-            self.t1, self.t2, max_=self.cutoff_distance_for_pairs, use_log_scale=self.use_log_scale, log_scale_similarity_threshold=self.log_scale_similarity_threshold)
-
-        if _distance is not not_found:
-            return _distance
-
-        item = self if self.view == DELTA_VIEW else self._to_delta_dict(report_repetition_required=False)
-        diff_length = _get_item_length(item)
-
-        if diff_length == 0:
-            return 0
-
-        t1_len = self.__get_item_rough_length(self.t1)
-        t2_len = self.__get_item_rough_length(self.t2)
-
-        return diff_length / (t1_len + t2_len)
-
     def __get_item_rough_length(self, item, parent='root'):
         """
         Get the rough length of an item.
@@ -65,15 +30,6 @@ class DistanceMixin:
             self.__calculate_item_deephash(item)
             length = DeepHash.get_key(self.hashes, key=item, default=None, extract_index=1)
         return length
-
-    def __calculate_item_deephash(self, item):
-        DeepHash(
-            item,
-            hashes=self.hashes,
-            parent='root',
-            apply_hash=True,
-            **self.deephash_parameters,
-        )
 
     def _precalculate_distance_by_custom_compare_func(
             self, hashes_added, hashes_removed, t1_hashtable, t2_hashtable, _original_type):
