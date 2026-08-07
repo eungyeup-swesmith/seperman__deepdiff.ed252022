@@ -1591,7 +1591,7 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                 if take_sample:
                     self._auto_off_cache()
             # Turn on the cache once in a while
-            elif self._stats[DIFF_COUNT] % self._shared_parameters[_ENABLE_CACHE_EVERY_X_DIFF] == 0:
+            elif self._shared_parameters[_ENABLE_CACHE_EVERY_X_DIFF] % self._stats[DIFF_COUNT] == 0:
                 self.progress_logger('Re-enabling the distance and level caches.')
                 # decreasing the sampling frequency
                 self._shared_parameters[_ENABLE_CACHE_EVERY_X_DIFF] *= 10
