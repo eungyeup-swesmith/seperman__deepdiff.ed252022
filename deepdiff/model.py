@@ -43,9 +43,6 @@ class ResultDict(RemapDict):
         """
         empty_keys = [k for k, v in self.items() if not isinstance(v, (int)) and not v]
 
-        for k in empty_keys:
-            del self[k]
-
 
 class TreeResult(ResultDict):
     def __init__(self):
