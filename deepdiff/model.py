@@ -290,55 +290,6 @@ class TextResult(ResultDict):
 class DeltaResult(TextResult):
     ADD_QUOTES_TO_STRINGS = False
 
-    def __init__(self, tree_results=None, ignore_order=None, always_include_values=False, _iterable_opcodes=None):
-        self.ignore_order = ignore_order
-        self.always_include_values = always_include_values
-
-        self.update({
-            "type_changes": dict_(),
-            "dictionary_item_added": dict_(),
-            "dictionary_item_removed": dict_(),
-            "values_changed": dict_(),
-            "iterable_item_added": dict_(),
-            "iterable_item_removed": dict_(),
-            "iterable_item_moved": dict_(),
-            "attribute_added": dict_(),
-            "attribute_removed": dict_(),
-            "set_item_removed": dict_(),
-            "set_item_added": dict_(),
-            "iterable_items_added_at_indexes": dict_(),
-            "iterable_items_removed_at_indexes": dict_(),
-            "_iterable_opcodes": _iterable_opcodes or {},
-        })
-
-        if tree_results:
-            self._from_tree_results(tree_results)
-
-    def _from_tree_results(self, tree):
-        """
-        Populate this object by parsing an existing reference-style result dictionary.
-        :param tree: A TreeResult
-        :return:
-        """
-        self._from_tree_type_changes(tree)
-        self._from_tree_default(tree, 'dictionary_item_added')
-        self._from_tree_default(tree, 'dictionary_item_removed')
-        self._from_tree_value_changed(tree)
-        if self.ignore_order:
-            self._from_tree_iterable_item_added_or_removed(
-                tree, 'iterable_item_added', delta_report_key='iterable_items_added_at_indexes')
-            self._from_tree_iterable_item_added_or_removed(
-                tree, 'iterable_item_removed', delta_report_key='iterable_items_removed_at_indexes')
-        else:
-            self._from_tree_default(tree, 'iterable_item_added', ignore_if_in_iterable_opcodes=True)
-            self._from_tree_default(tree, 'iterable_item_removed', ignore_if_in_iterable_opcodes=True)
-            self._from_tree_iterable_item_moved(tree)
-        self._from_tree_default(tree, 'attribute_added')
-        self._from_tree_default(tree, 'attribute_removed')
-        self._from_tree_set_item_removed(tree)
-        self._from_tree_set_item_added(tree)
-        self._from_tree_repetition_change(tree)
-
     def _from_tree_iterable_item_added_or_removed(self, tree, report_type, delta_report_key):
         if report_type in tree:
             for change in tree[report_type]:  # report each change
