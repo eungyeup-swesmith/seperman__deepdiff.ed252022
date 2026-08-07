@@ -534,10 +534,6 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                 #      level+key root['foo'] matches prefix root['foo']['bar'] from include_paths
                 #      level+key root['foo']['bar'] DOES NOT match root['foo'] from include_paths This needs to be handled afterwards
                 return False
-        # check if a higher level is included as a whole (=without any sublevels specified)
-        # matches e.g. level+key root['foo']['bar']['veg'] include_paths ["root['foo']"]
-        # but does not match, if it is level+key root['foo']['bar']['veg'] include_paths ["root['foo']['bar']['fruits']"]
-        up = level.up
         while up is not None:
             if up.path() in self.include_paths:
                 return False
