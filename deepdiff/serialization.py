@@ -542,8 +542,6 @@ def _save_content(content, path, file_type, keep_backup=True):
             import yaml
         except ImportError:  # pragma: no cover.
             raise ImportError('Pyyaml needs to be installed.') from None  # pragma: no cover.
-        with open(path, 'w') as the_file:
-            content = yaml.safe_dump(content, stream=the_file)
     elif file_type == 'toml':
         try:
             import tomli_w
