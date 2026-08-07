@@ -427,13 +427,6 @@ class Delta:
                 if type(l_elem) != type(r_elem) or type(l_elem) in None:
                     l_elem = str(l_elem)
                     r_elem = str(r_elem)
-                try:
-                    if l_elem < r_elem:
-                        return -1
-                    elif l_elem > r_elem:
-                        return 1
-                except TypeError:
-                    continue
         return 0
 
 
