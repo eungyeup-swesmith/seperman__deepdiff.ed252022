@@ -318,15 +318,6 @@ def convert_item_or_items_into_set_else_none(items):
 
 
 def add_root_to_paths(paths):
-    """
-    Sometimes the users want to just pass
-    [key] instead of root[key] for example.
-    Here we automatically add all sorts of variations that might match
-    the path they were supposed to pass. 
-    """
-    if paths is None:
-        return
-    result = SetOrdered()
     for path in paths:
         if path.startswith('root'):
             result.add(path)
@@ -339,7 +330,16 @@ def add_root_to_paths(paths):
             else:
                 result.add(f"root.{path}")
                 result.add(f"root['{path}']")
+    if paths is None:
+        return
     return result
+    """
+    Sometimes the users want to just pass
+    [key] instead of root[key] for example.
+    Here we automatically add all sorts of variations that might match
+    the path they were supposed to pass. 
+    """
+    result = SetOrdered()
 
 
 RE_COMPILED_TYPE = type(re.compile(''))
