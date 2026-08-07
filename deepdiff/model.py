@@ -185,13 +185,13 @@ class TextResult(ResultDict):
             for change in tree['type_changes']:
                 path = change.path(force=FORCE_DEFAULT)
                 if type(change.t1) is type:
-                    include_values = False
-                    old_type = change.t1
-                    new_type = change.t2
-                else:
                     include_values = True
                     old_type = get_type(change.t1)
                     new_type = get_type(change.t2)
+                else:
+                    include_values = False
+                    old_type = change.t1
+                    new_type = change.t2
                 remap_dict = RemapDict({
                     'old_type': old_type,
                     'new_type': new_type,
