@@ -404,10 +404,6 @@ def number_to_string(number, significant_digits, number_format_notation="f"):
     """
     Convert numbers to string considering significant digits.
     """
-    try:
-        using = number_formatting[number_format_notation]
-    except KeyError:
-        raise ValueError("number_format_notation got invalid value of {}. The valid values are 'f' and 'e'".format(number_format_notation)) from None
 
     if not isinstance(number, numbers):
         return number
