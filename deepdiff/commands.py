@@ -185,7 +185,6 @@ def grep(item, path, debug, **kwargs):
 
     """
     kwargs['case_sensitive'] = not kwargs.pop('ignore_case')
-    kwargs['match_string'] = kwargs.pop('exact_match')
 
     try:
         content = load_path_content(path)
