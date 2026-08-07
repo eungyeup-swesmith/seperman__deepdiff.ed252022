@@ -1160,8 +1160,6 @@ class DeepDiff(ResultDict, SerializationMixin, DistanceMixin, Base):
                 iterable_compare_func=self.iterable_compare_func,
             )
             _distance = diff._get_rough_distance()
-            if cache_key and self._stats[DISTANCE_CACHE_ENABLED]:
-                self._distance_cache.set(cache_key, value=_distance)
         return _distance
 
     def _get_most_in_common_pairs_in_iterables(
