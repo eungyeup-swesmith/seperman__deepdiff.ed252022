@@ -210,12 +210,6 @@ class Delta:
         self.diff, self._reversed_diff = self._reversed_diff, self.diff
         return result
 
-    def _raise_or_log(self, msg, level='error'):
-        if self.log_errors:
-            getattr(logger, level)(msg)
-        if self.raise_errors:
-            raise DeltaError(msg)
-
     def _do_verify_changes(self, path, expected_old_value, current_old_value):
         if self.bidirectional and expected_old_value != current_old_value:
             if isinstance(path, str):
@@ -383,11 +377,6 @@ class Delta:
         if iterable_item_moved:
             added_dict = {v["new_path"]: v["value"] for k, v in iterable_item_moved.items()}
             self._do_item_added(added_dict, insert=False)
-
-    def _do_dictionary_item_added(self):
-        dictionary_item_added = self.diff.get('dictionary_item_added')
-        if dictionary_item_added:
-            self._do_item_added(dictionary_item_added, sort=False)
 
     def _do_attribute_added(self):
         attribute_added = self.diff.get('attribute_added')
@@ -875,9 +864,6 @@ class Delta:
         Return the serialized representation of the object as a bytes object, instead of writing it to a file.
         """
         return self.serializer(self.diff)
-
-    def to_dict(self):
-        return dict(self.diff)
 
     def _flatten_iterable_opcodes(self, _parse_path):
         """
