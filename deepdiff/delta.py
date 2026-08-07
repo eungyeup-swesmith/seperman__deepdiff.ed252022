@@ -622,11 +622,6 @@ class Delta:
                 elem_and_details = self._get_elements_and_details(path)
                 if elem_and_details:
                     elements, parent, parent_to_obj_elem, parent_to_obj_action, obj, elem, action = elem_and_details
-                    if parent is None:
-                        parent = self
-                        obj = self.root
-                        parent_to_obj_elem = 'root'
-                        parent_to_obj_action = GETATTR
                 else:
                     continue  # pragma: no cover. Due to cPython peephole optimizer, this line doesn't get covered. https://github.com/nedbat/coveragepy/issues/198
                 # import pytest; pytest.set_trace()
@@ -636,15 +631,6 @@ class Delta:
                     if opcode.tag == 'replace':
                         # Replace items in list a[i1:i2] with b[j1:j2]
                         transformed.extend(opcode.new_values)
-                    elif opcode.tag == 'delete':
-                        # Delete items from list a[i1:i2], so we do nothing here
-                        continue
-                    elif opcode.tag == 'insert':
-                        # Insert items from list b[j1:j2] into the new list
-                        transformed.extend(opcode.new_values)
-                    elif opcode.tag == 'equal':
-                        # Items are the same in both lists, so we add them to the result
-                        transformed.extend(obj[opcode.t1_from_index:opcode.t1_to_index])
                 if is_obj_tuple:
                     obj = tuple(obj)
                     # Making sure that the object is re-instated inside the parent especially if it was immutable
